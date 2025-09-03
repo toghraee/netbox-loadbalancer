@@ -1,0 +1,10 @@
+REZA
+
+the API filters needs to be defined manually in api/views.py
+I have mande many chnages to this plugin to make it working . 
+
+for install , 
+enable the netbox virtual environment
+source /netboox/venv/bin/activate
+
+install plugin as  pip install /home/reza/netbox-deploy/scripts/netbox-loadbalancer

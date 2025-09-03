@@ -19,6 +19,7 @@ class F5VirtualProtocol(ChoiceSet):
        ('tcp', 'tcp', 'blue'),
        ('udp', 'udp', 'teal'),
        ('other', 'other', 'gray'),
+       ('any', 'any', 'green'),
     ]
 
 class F5VipStatus(ChoiceSet):

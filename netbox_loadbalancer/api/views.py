@@ -8,10 +8,15 @@ from .serializers import F5ClusterSerializer, F5VirtualServerSerializer, F5PoolS
 class F5ClusterViewSet(NetBoxModelViewSet):
     queryset = models.F5Cluster.objects.all()
     serializer_class = F5ClusterSerializer
+    #REZA ADDED
+    filterset_fields = ['name']  
 
 class F5VirtualServerViewSet(NetBoxModelViewSet):
     queryset = models.F5VirtualServer.objects.all()
     serializer_class = F5VirtualServerSerializer
+    #REZA ADDED
+    filterset_fields = ['name', 'ip']  
+    
 
 class F5PoolViewSet(NetBoxModelViewSet):
     queryset = models.F5Pool.objects.all()

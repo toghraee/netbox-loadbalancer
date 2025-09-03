@@ -7,7 +7,7 @@ class NetboxLoadBalancerConfig(PluginConfig):
     version = '1.0.0'
     author = 'RezaT'
     author_email = 'reza.toghraee@bt.com'
-    base_url = 'netbox_loadbalancer'
+    base_url = 'netbox-loadbalancer'
 
 
 config = NetboxLoadBalancerConfig
