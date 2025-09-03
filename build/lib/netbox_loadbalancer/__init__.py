@@ -1,0 +1,13 @@
+from netbox.plugins import PluginConfig
+
+class NetboxLoadBalancerConfig(PluginConfig):
+    name = 'netbox_loadbalancer'
+    verbose_name = 'Netbox LoadBalancer'
+    description = 'Manager LoadBalancer with Netbox'
+    version = '1.0.0'
+    author = 'RezaT'
+    author_email = 'reza.toghraee@bt.com'
+    base_url = 'netbox_loadbalancer'
+
+
+config = NetboxLoadBalancerConfig

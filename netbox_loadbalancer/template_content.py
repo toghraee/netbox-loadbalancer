@@ -1,10 +1,18 @@
-from extras.plugins import PluginTemplateExtension
+from netbox.plugins import PluginTemplateExtension
 from .models import F5PoolNode, F5Cluster
+from dcim.models import Device
+
 
 class F5PoolNodeExtension(PluginTemplateExtension):
     def left_page(self):
         object = self.context.get('object')
-        f5poolnode = F5PoolNode.objects.filter(**{self.kind:object})
+        # REZA
+        # ORG f5poolnode = F5PoolNode.objects.filter(**{self.kind:object})
+        if isinstance(object, Device):
+            f5poolnode = F5PoolNode.objects.filter(**{self.kind: object})
+        else:
+            f5poolnode = F5PoolNode.objects.none()
+        #/REZA
         return self.render('netbox_loadbalancer/inc/f5poolnode_info.html', extra_context={
             'f5poolnode': f5poolnode,
         })
@@ -12,7 +20,15 @@ class F5PoolNodeExtension(PluginTemplateExtension):
 class F5DeviceClusterExtension(PluginTemplateExtension):
     def left_page(self):
         object = self.context.get('object')
-        f5cluster = F5Cluster.objects.filter(**{self.kind:object})
+        # REZA
+        # ORG f5cluster = F5Cluster.objects.filter(**{self.kind:object})
+        if isinstance(object, Device):
+            f5cluster = F5Cluster.objects.filter(**{self.kind:object})
+        else:
+            f5cluster = F5Cluster.objects.none()
+        #/REZA
+        
+         
         return self.render('netbox_loadbalancer/inc/f5devicecluster_info.html', extra_context={
             'f5cluster': f5cluster,
         })
